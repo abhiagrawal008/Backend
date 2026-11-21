@@ -1,0 +1,38 @@
+name: Docker image build
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt pytest httpx2
+
+      - name: Run automation tests
+        run: |
+          python -m pytest automationTesting.py -v
+
+      - name: Login to DockerHub
+        run: |
+          echo "${{ secrets.DOCKERTOKEN }}" | docker login -u "${{ secrets.DOCKERUSERNAME }}" --password-stdin
+
+      - name: Build Docker Image
+        run: |
+          docker build -t ${{ secrets.DOCKERUSERNAME }}/fastapi-app:v0.1 .
+
+      - name: Push Docker Image
+        run: |
+          docker push ${{ secrets.DOCKERUSERNAME }}/fastapi-app:v0.1

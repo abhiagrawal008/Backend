@@ -1,0 +1,51 @@
+name: PBL FastAPI - test, build and push Docker image
+
+on:
+  push:
+    branches: [ main ]
+    paths:
+      - "fast api/PBL/**"
+      - ".github/workflows/pbl-fastapi.yml"
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+        working-directory: fast api/PBL
+
+    env:
+      DOCKERUSERNAME: ${{ secrets.DOCKERUSERNAME }}
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt pytest httpx2
+
+      - name: Run automation tests
+        run: |
+          python -m pytest automationTesting.py -v
+
+      - name: Login to DockerHub
+        if: ${{ env.DOCKERUSERNAME != '' }}
+        run: |
+          echo "${{ secrets.DOCKERTOKEN }}" | docker login -u "${{ secrets.DOCKERUSERNAME }}" --password-stdin
+
+      - name: Build Docker Image
+        if: ${{ env.DOCKERUSERNAME != '' }}
+        run: |
+          docker build -t ${{ secrets.DOCKERUSERNAME }}/fastapi-app:v0.1 .
+
+      - name: Push Docker Image
+        if: ${{ env.DOCKERUSERNAME != '' }}
+        run: |
+          docker push ${{ secrets.DOCKERUSERNAME }}/fastapi-app:v0.1

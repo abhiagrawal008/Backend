@@ -1,0 +1,6 @@
+services:
+  fastapi-app:
+    build: .
+    image: fastapi-app:v0.1
+    ports:
+      - "8000:8000"

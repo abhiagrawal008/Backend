@@ -33,6 +33,10 @@ Notes App — add, edit, delete, tag, search and reorder notes saved with localS
 
 PostgreSQL as SQL + NoSQL with JSONB — concepts, product catalog, GIN index and MongoDB comparison ([submission](assignment2/590014564_assignment2.md))
 
+## [PBL Assignment — FastAPI](fast%20api/PBL/README.md)
+
+Student API with FastAPI — Dockerfile, docker compose, automation tests, GitHub Actions build and push to Docker Hub, Nginx load balancing (Unit 4)
+
 ## [App](app/README.md)
 
 Simple CMS — create, view and edit blog posts with Express, EJS and MongoDB
