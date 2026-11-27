@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 2 - Selector Challenge</title>
+    <style>
+        /* ====== 1. UNIVERSAL SELECTOR ====== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* ====== 2. ELEMENT/TYPE SELECTOR ====== */
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: #f0f4f8;
+            padding: 20px;
+            color: #2c3e50;
+        }
+
+        p {
+            margin-bottom: 10px;
+        }
+
+        /* ====== 3. GROUPING SELECTOR ====== */
+        h2, h3 {
+            color: #2980b9;
+            margin: 10px 0;
+        }
+
+        /* ====== 4. CLASS SELECTOR ====== */
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .demo-section {
+            border: 2px solid #e9ecef;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+        }
+
+        .tag {
+            display: inline-block;
+            background: #fff3cd;
+            color: #856404;
+            padding: 2px 8px;
+            border-radius: 4px;
+            font-family: 'Courier New', monospace;
+            font-size: 0.9rem;
+        }
+
+        /* ====== 5. MULTIPLE (CHAINED) CLASS SELECTOR ====== */
+        .badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: bold;
+            color: white;
+            background: #6c757d;
+        }
+
+        .badge.new {
+            background: #27ae60;
+        }
+
+        .badge.hot {
+            background: #e74c3c;
+        }
+
+        /* ====== 6. ID SELECTOR ====== */
+        #page-title {
+            text-align: center;
+            font-size: 2.2rem;
+            border-bottom: 4px solid #3498db;
+            padding-bottom: 15px;
+            margin-bottom: 25px;
+        }
+
+        /* ====== 7. DESCENDANT SELECTOR ====== */
+        .course-list a {
+            color: #3498db;
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        .course-list li {
+            list-style: none;
+            padding: 8px 15px;
+            background: #f8f9fa;
+            margin-bottom: 5px;
+            border-radius: 4px;
+        }
+
+        /* ====== 8. CHILD SELECTOR ====== */
+        .menu > li {
+            list-style: none;
+            border-left: 4px solid #27ae60;
+            padding-left: 15px;
+            margin-bottom: 8px;
+        }
+
+        .menu > li > ul > li {
+            list-style: none;
+            border-left: 4px solid #f39c12;
+            padding-left: 15px;
+            margin: 5px 0 0 15px;
+        }
+
+        /* ====== 9. ADJACENT SIBLING SELECTOR ====== */
+        .adjacent-demo h3 + p {
+            background: #e8f4f8;
+            padding: 10px 15px;
+            border-radius: 6px;
+            border-left: 4px solid #3498db;
+        }
+
+        /* ====== 10. GENERAL SIBLING SELECTOR ====== */
+        .general-demo h3 ~ p {
+            color: #8e44ad;
+            font-style: italic;
+        }
+
+        /* ====== 11. ATTRIBUTE SELECTORS ====== */
+        input[type="text"] {
+            border: 2px solid #3498db;
+            padding: 8px 12px;
+            border-radius: 6px;
+            width: 220px;
+        }
+
+        input[type="submit"] {
+            background: #27ae60;
+            color: white;
+            border: none;
+            padding: 8px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        a[href^="https"] {
+            color: #27ae60;
+            font-weight: bold;
+        }
+
+        .attribute-demo a[href^="#"] {
+            color: #e67e22;
+        }
+
+        [data-level="advanced"] {
+            border: 2px dashed #e74c3c;
+        }
+
+        /* ====== 12. PSEUDO-CLASS SELECTORS ====== */
+        .course-list a:hover {
+            text-decoration: underline;
+            color: #2c3e50;
+        }
+
+        input[type="text"]:focus {
+            border-color: #27ae60;
+            outline: none;
+            box-shadow: 0 0 0 3px rgba(39, 174, 96, 0.2);
+        }
+
+        input[type="submit"]:hover {
+            background: #219a52;
+        }
+
+        .marks li:first-child {
+            font-weight: bold;
+            color: #27ae60;
+        }
+
+        .marks li:last-child {
+            color: #e74c3c;
+        }
+
+        .marks li:nth-child(even) {
+            background: #f8f9fa;
+        }
+
+        .tasks li:not(.done) {
+            color: #e67e22;
+        }
+
+        /* ====== 13. PSEUDO-ELEMENT SELECTORS ====== */
+        .intro::first-letter {
+            font-size: 2.2rem;
+            color: #e74c3c;
+            float: left;
+            margin-right: 6px;
+            line-height: 1;
+            font-weight: bold;
+        }
+
+        .intro::first-line {
+            font-weight: bold;
+        }
+
+        .tasks li.done::before {
+            content: "✅ ";
+        }
+
+        .tasks li:not(.done)::before {
+            content: "⏳ ";
+        }
+
+        .external-link::after {
+            content: " ↗";
+        }
+
+        input::placeholder {
+            color: #95a5a6;
+            font-style: italic;
+        }
+
+        ::selection {
+            background: #3498db;
+            color: white;
+        }
+
+        /* ====== SUMMARY TABLE ====== */
+        .summary {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+
+        .summary th {
+            background: #2c3e50;
+            color: white;
+            text-align: left;
+            padding: 10px 12px;
+        }
+
+        .summary td {
+            padding: 8px 12px;
+            border-bottom: 1px solid #e9ecef;
+        }
+
+        .summary tbody tr:nth-child(odd) {
+            background: #f8f9fa;
+        }
+
+        /* ====== RESPONSIVE ====== */
+        @media (max-width: 600px) {
+            .container {
+                padding: 15px;
+            }
+
+            #page-title {
+                font-size: 1.6rem;
+            }
+
+            input[type="text"] {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1 id="page-title">🎯 Selector Challenge</h1>
+
+        <!-- ID, CLASS, PSEUDO-ELEMENT -->
+        <section class="demo-section">
+            <h2>About this page</h2>
+            <p class="intro">This page uses thirteen different kinds of CSS selectors. The sections below show them in use, and the table at the end lists every selector type with an example from this page.</p>
+            <p>Badges use chained classes:
+                <span class="badge">Normal</span>
+                <span class="badge new">New</span>
+                <span class="badge hot">Hot</span>
+            </p>
+        </section>
+
+        <!-- DESCENDANT -->
+        <section class="demo-section">
+            <h2>Descendant Selector <span class="tag">.course-list a</span></h2>
+            <ul class="course-list">
+                <li><a href="#html">HTML Basics</a></li>
+                <li><a href="#css">CSS Selectors</a></li>
+                <li><a href="#node">Node.js and Express</a></li>
+            </ul>
+        </section>
+
+        <!-- CHILD -->
+        <section class="demo-section">
+            <h2>Child Selector <span class="tag">.menu &gt; li</span></h2>
+            <ul class="menu">
+                <li>Semester 1 - direct child (green border)
+                    <ul>
+                        <li>Programming in C - grandchild (orange border)</li>
+                        <li>Mathematics - grandchild (orange border)</li>
+                    </ul>
+                </li>
+                <li>Semester 2 - direct child (green border)
+                    <ul>
+                        <li>Backend Development - grandchild (orange border)</li>
+                    </ul>
+                </li>
+            </ul>
+        </section>
+
+        <!-- ADJACENT SIBLING -->
+        <section class="demo-section adjacent-demo">
+            <h2>Adjacent Sibling Selector <span class="tag">h3 + p</span></h2>
+            <h3>Lab Rules</h3>
+            <p>This paragraph comes right after the h3, so it gets the blue box.</p>
+            <p>This paragraph is not right after the h3, so it stays plain.</p>
+        </section>
+
+        <!-- GENERAL SIBLING -->
+        <section class="demo-section general-demo">
+            <h2>General Sibling Selector <span class="tag">h3 ~ p</span></h2>
+            <p>This paragraph comes before the h3, so it is not selected.</p>
+            <h3>Notes</h3>
+            <p>Every paragraph after the h3 is purple and italic.</p>
+            <div>A div in between is not a paragraph, so it is skipped.</div>
+            <p>This paragraph is still a following sibling of the h3.</p>
+        </section>
+
+        <!-- ATTRIBUTE -->
+        <section class="demo-section attribute-demo">
+            <h2>Attribute Selectors <span class="tag">[type="text"]</span> <span class="tag">[href^="https"]</span></h2>
+            <form>
+                <input type="text" placeholder="Enter your SAP ID...">
+                <input type="submit" value="Submit">
+            </form>
+            <p style="margin-top: 15px;">
+                <a class="external-link" href="https://developer.mozilla.org/en-US/docs/Web/CSS/CSS_selectors" target="_blank" rel="noopener">MDN CSS Selectors (https link)</a>
+                &nbsp;|&nbsp;
+                <a href="#page-title">Back to top (# link)</a>
+            </p>
+            <p data-level="advanced" style="padding: 8px 12px; margin-top: 10px;">This paragraph has <span class="tag">data-level="advanced"</span>, so it gets a dashed red border.</p>
+        </section>
+
+        <!-- PSEUDO-CLASS -->
+        <section class="demo-section">
+            <h2>Pseudo-Class Selectors <span class="tag">:first-child</span> <span class="tag">:nth-child(even)</span> <span class="tag">:not()</span></h2>
+            <h3>Marks</h3>
+            <ul class="marks" style="padding-left: 20px;">
+                <li>Backend Development - 92 (first child, bold green)</li>
+                <li>Data Structures - 85</li>
+                <li>Operating Systems - 78</li>
+                <li>Computer Networks - 74</li>
+                <li>Mathematics - 61 (last child, red)</li>
+            </ul>
+            <h3>Pending Work</h3>
+            <ul class="tasks" style="padding-left: 20px; list-style: none;">
+                <li class="done">Experiment 1</li>
+                <li class="done">Experiment 2</li>
+                <li>Experiment 3 report</li>
+                <li>Viva preparation</li>
+            </ul>
+        </section>
+
+        <!-- SUMMARY TABLE -->
+        <section class="demo-section">
+            <h2>Selectors Used</h2>
+            <table class="summary">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Selector Type</th>
+                        <th>Example on this page</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td>1</td><td>Universal</td><td><code>*</code></td></tr>
+                    <tr><td>2</td><td>Element / Type</td><td><code>body</code>, <code>p</code></td></tr>
+                    <tr><td>3</td><td>Grouping</td><td><code>h2, h3</code></td></tr>
+                    <tr><td>4</td><td>Class</td><td><code>.container</code>, <code>.tag</code></td></tr>
+                    <tr><td>5</td><td>Chained Class</td><td><code>.badge.new</code></td></tr>
+                    <tr><td>6</td><td>ID</td><td><code>#page-title</code></td></tr>
+                    <tr><td>7</td><td>Descendant</td><td><code>.course-list a</code></td></tr>
+                    <tr><td>8</td><td>Child</td><td><code>.menu &gt; li</code></td></tr>
+                    <tr><td>9</td><td>Adjacent Sibling</td><td><code>.adjacent-demo h3 + p</code></td></tr>
+                    <tr><td>10</td><td>General Sibling</td><td><code>.general-demo h3 ~ p</code></td></tr>
+                    <tr><td>11</td><td>Attribute</td><td><code>input[type="text"]</code>, <code>a[href^="https"]</code>, <code>a[href^="#"]</code>, <code>[data-level="advanced"]</code></td></tr>
+                    <tr><td>12</td><td>Pseudo-class</td><td><code>:hover</code>, <code>:focus</code>, <code>:first-child</code>, <code>:last-child</code>, <code>:nth-child()</code>, <code>:not()</code></td></tr>
+                    <tr><td>13</td><td>Pseudo-element</td><td><code>::first-letter</code>, <code>::first-line</code>, <code>::before</code>, <code>::after</code>, <code>::placeholder</code>, <code>::selection</code></td></tr>
+                </tbody>
+            </table>
+        </section>
+
+        <p style="text-align: center; font-size: 0.85rem; color: #6c757d;">&copy; 2026 CSFS3008P - Experiment 2 - Task 2 &bull; Abhi Kumar Agrawal (SAP ID: 590014564)</p>
+    </div>
+</body>
+</html>

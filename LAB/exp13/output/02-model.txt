@@ -1,0 +1,24 @@
+MongoDB Connected
+Collections before the model is created: []
+Collections after the model is created:  [ 'students' ]
+
+Model name: Student
+Collection name: students (model name, lower-cased and pluralised)
+Schema paths:
+  name: String
+  age: Number
+  course: String
+  marks: Number
+  _id: ObjectId
+  __v: Number
+
+Built from { age: "22", city: "Dehradun", ... }: {
+  name: 'Alice',
+  age: 22,
+  course: 'B.Tech',
+  marks: 88,
+  _id: new ObjectId('6b09c9231f32c12e8a43794c')
+}
+Validation: passed
+Built with marks: "eighty" -> Cast to Number failed for value "eighty" (type string) at path "marks" for model "Student"
+MongoDB Disconnected

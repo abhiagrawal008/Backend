@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<!-- Practice Task 2: Event registration form -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Event Registration - Backend Dev Summit 2026</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+
+        main {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        fieldset {
+            border: 1px solid #ddd;
+            padding: 1.5rem;
+            margin-bottom: 1.5rem;
+            border-radius: 6px;
+        }
+
+        legend {
+            font-weight: bold;
+            padding: 0 0.5rem;
+            color: #2c3e50;
+        }
+
+        form div {
+            margin-bottom: 1rem;
+        }
+
+        label {
+            display: inline-block;
+            width: 170px;
+            font-weight: 500;
+        }
+
+        input:not([type="radio"]):not([type="checkbox"]):not([type="range"]),
+        select,
+        textarea {
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            width: 100%;
+            max-width: 300px;
+        }
+
+        .radio-group, .checkbox-group {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem 1.5rem;
+        }
+
+        .radio-group div, .checkbox-group div {
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            margin-bottom: 0;
+        }
+
+        .radio-group label, .checkbox-group label {
+            width: auto;
+            font-weight: normal;
+        }
+
+        button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 0.7rem 2rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        button[type="reset"] {
+            background: #95a5a6;
+            margin-left: 0.5rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1rem;
+            color: #666;
+            margin-top: 2rem;
+        }
+
+        @media (max-width: 768px) {
+            label {
+                width: 100%;
+                display: block;
+                margin-bottom: 0.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Backend Dev Summit 2026</h1>
+        <p>Register for talks, workshops and the hackathon</p>
+    </header>
+
+    <main>
+        <h2>Event Registration Form</h2>
+        <p>Fields marked with * are required.</p>
+
+        <!-- enctype multipart/form-data is needed because the form uploads a file -->
+        <form action="/register" method="POST" enctype="multipart/form-data" id="registrationForm">
+            <fieldset>
+                <legend>Personal Details</legend>
+
+                <div>
+                    <label for="name">Full Name: *</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                </div>
+
+                <div>
+                    <label for="email">Email: *</label>
+                    <input type="email" id="email" name="email" placeholder="your@email.com" required>
+                </div>
+
+                <div>
+                    <label for="phone">Phone:</label>
+                    <input type="tel" id="phone" name="phone" placeholder="+91-XXXXXXXXXX" pattern="[+]{0,1}[0-9\- ]+">
+                </div>
+
+                <div>
+                    <label for="age">Age: *</label>
+                    <input type="number" id="age" name="age" min="16" max="100" required>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Event Selection</legend>
+
+                <div>
+                    <label for="event">Select Event: *</label>
+                    <select id="event" name="event" required>
+                        <option value="">-- Choose an event --</option>
+                        <optgroup label="Workshops">
+                            <option value="rest-api">Building REST APIs with Express.js</option>
+                            <option value="django">Django from Scratch</option>
+                            <option value="docker">Docker for Backend Developers</option>
+                        </optgroup>
+                        <optgroup label="Talks">
+                            <option value="db-scaling">Scaling Databases</option>
+                            <option value="security">Web Security Basics</option>
+                        </optgroup>
+                        <optgroup label="Competitions">
+                            <option value="hackathon">24-Hour Hackathon</option>
+                        </optgroup>
+                    </select>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Dietary Preference</legend>
+
+                <div class="radio-group">
+                    <div>
+                        <input type="radio" id="veg" name="diet" value="vegetarian" checked>
+                        <label for="veg">Vegetarian</label>
+                    </div>
+                    <div>
+                        <input type="radio" id="nonveg" name="diet" value="non-vegetarian">
+                        <label for="nonveg">Non-Vegetarian</label>
+                    </div>
+                    <div>
+                        <input type="radio" id="vegan" name="diet" value="vegan">
+                        <label for="vegan">Vegan</label>
+                    </div>
+                    <div>
+                        <input type="radio" id="nopref" name="diet" value="no-preference">
+                        <label for="nopref">No Preference</label>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Sessions to Attend</legend>
+
+                <div class="checkbox-group">
+                    <div>
+                        <input type="checkbox" id="keynote" name="sessions" value="keynote">
+                        <label for="keynote">Opening Keynote</label>
+                    </div>
+                    <div>
+                        <input type="checkbox" id="panel" name="sessions" value="panel">
+                        <label for="panel">Industry Panel</label>
+                    </div>
+                    <div>
+                        <input type="checkbox" id="lunch" name="sessions" value="networking-lunch">
+                        <label for="lunch">Networking Lunch</label>
+                    </div>
+                    <div>
+                        <input type="checkbox" id="closing" name="sessions" value="closing">
+                        <label for="closing">Closing Ceremony</label>
+                    </div>
+                </div>
+            </fieldset>
+
+            <fieldset>
+                <legend>Additional Information</legend>
+
+                <div>
+                    <label for="level">Experience Level:</label>
+                    <input type="range" id="level" name="level" min="1" max="5" value="2">
+                    <output id="levelOutput">2</output> / 5
+                </div>
+
+                <div>
+                    <label for="photo">Profile Picture:</label>
+                    <input type="file" id="photo" name="photo" accept="image/*">
+                </div>
+
+                <div>
+                    <label for="requests">Special Requests:</label>
+                    <textarea id="requests" name="requests" rows="4" cols="30" placeholder="Accessibility needs, accommodation, etc."></textarea>
+                </div>
+            </fieldset>
+
+            <div>
+                <button type="submit">Register</button>
+                <button type="reset">Clear Form</button>
+            </div>
+        </form>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Backend Development Course - CSFS3008P</p>
+    </footer>
+
+    <script>
+        // Show the experience level next to the slider
+        const level = document.getElementById('level');
+        const levelOutput = document.getElementById('levelOutput');
+        level.addEventListener('input', function() {
+            levelOutput.textContent = this.value;
+        });
+
+        // Reset the output when the form is cleared
+        const regForm = document.getElementById('registrationForm');
+        regForm.addEventListener('reset', function() {
+            levelOutput.textContent = '2';
+        });
+
+        // Demo only: stop the real submit because there is no backend yet
+        regForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            alert('Registration submitted! (Demo - no data was sent)');
+        });
+    </script>
+</body>
+</html>

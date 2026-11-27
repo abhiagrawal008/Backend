@@ -1,0 +1,26 @@
+{
+  "name": "exp13",
+  "version": "1.0.0",
+  "description": "Experiment 13: Installation of MongoDB - connecting Node.js with Mongoose, users and roles, models, connections, CRUD, query operators, sorting, limiting and projection",
+  "main": "01-connect.js",
+  "scripts": {
+    "connect": "node 01-connect.js",
+    "model": "node 02-model.js",
+    "connection": "node 03-connection-handling.js",
+    "crud": "node 04-crud.js",
+    "query": "node 05-query-operators.js",
+    "sort": "node 06-sort-limit-project.js",
+    "create-user": "mongosh --quiet create-user.mongosh.js"
+  },
+  "keywords": [
+    "mongodb",
+    "mongoose",
+    "mongosh"
+  ],
+  "author": "Abhi Kumar Agrawal",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "mongoose": "^9.13.1"
+  }
+}

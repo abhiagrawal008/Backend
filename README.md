@@ -9,12 +9,18 @@ Lab work
 
 | Experiment | Topic | Report |
 |------------|-------|--------|
-| [Experiment 1](LAB/exp1/README.md) | HTML web page | [Report](LAB/exp1/REPORT.MD) |
+| [Experiment 1](LAB/exp1/README.md) | Web page with all possible elements of HTML5 | [Report](LAB/exp1/REPORT.md) |
+| [Experiment 2](LAB/exp2/README.md) | Web page with all types of Cascading Style Sheets | [Report](LAB/exp2/REPORT.md) |
 | [Experiment 3](LAB/exp3/README.md) | Responsive web page with HTML and CSS | [Report](LAB/exp3/REPORT.md) |
+| [Experiment 4](LAB/exp4/README.md) | Responsive web pages with Bootstrap and Tailwind CSS | [Report](LAB/exp4/REPORT.md) |
+| [Experiment 5](LAB/exp5/README.md) | JavaScript array, object and functions | [Report](LAB/exp5/REPORT.md) |
+| [Experiment 7 & 8](LAB/exp7_8/README.md) | ES6, DOM manipulation and event handling | [Report](LAB/exp7_8/REPORT.md) |
+| [Experiment 9, 10 & 11](LAB/exp9_10_11/README.md) | AJAX, XML, JSON and jQuery | [Report](LAB/exp9_10_11/REPORT.md) |
 | [Experiment 12 A](LAB/exp12a/README.md) | Node.js, npm, Express.js, Nodemon and EJS | [Report](LAB/exp12a/REPORT.md) |
+| [Experiment 13](LAB/exp13/README.md) | Installation of MongoDB | [Report](LAB/exp13/REPORT.md) |
 | [Experiment 13 A](LAB/exp13a/README.md) | MongoDB, Mongoose and Express — user registration and login | [Report](LAB/exp13a/REPORT.md) |
 | [Experiment 14](LAB/exp14/README.md) | PostgreSQL vs MongoDB (optional) | [Report](LAB/exp14/REPORT.md) |
-| [Experiment 15](LAB/exp15/README.md) | Django To-Do application with SQLite | [Report](LAB/exp15/REPORT.md) |
+| [Experiment 15](LAB/exp15/README.md) | Django To-Do application (v1 and v2 sheets) | [Report](LAB/exp15/REPORT.md) |
 
 ## [Theory](theory/README.md)
 

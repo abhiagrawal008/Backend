@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task 4 - Animation Gallery</title>
+    <style>
+        /* ====== BASE ====== */
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        /* ====== SUBTLE BACKGROUND ANIMATION ====== */
+        @keyframes gradient-shift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: #2c3e50;
+            padding: 30px;
+            min-height: 100vh;
+            background: linear-gradient(-45deg, #f5f7fa, #c3cfe2, #e0eafc, #d4e4f7);
+            background-size: 400% 400%;
+            animation: gradient-shift 20s ease infinite;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            text-align: center;
+            margin-bottom: 25px;
+        }
+
+        .section {
+            background: rgba(255, 255, 255, 0.85);
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 25px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+
+        h2 {
+            color: #2980b9;
+            margin-bottom: 15px;
+        }
+
+        /* ====== LOADING SPINNER ====== */
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loader {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #e9ecef;
+            border-top-color: #3498db;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+
+        .loader p {
+            font-weight: bold;
+            color: #6c757d;
+        }
+
+        /* ====== GALLERY (GRID) ====== */
+        @keyframes fade-up {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 200px;
+            border-radius: 12px;
+            overflow: hidden;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+            animation: fade-up 0.6s ease backwards;
+            transition: transform 0.4s ease, box-shadow 0.4s ease;
+        }
+
+        /* Cards appear one after another */
+        .gallery-item:nth-child(1) { animation-delay: 0.1s; }
+        .gallery-item:nth-child(2) { animation-delay: 0.2s; }
+        .gallery-item:nth-child(3) { animation-delay: 0.3s; }
+        .gallery-item:nth-child(4) { animation-delay: 0.4s; }
+        .gallery-item:nth-child(5) { animation-delay: 0.5s; }
+        .gallery-item:nth-child(6) { animation-delay: 0.6s; }
+
+        .thumb {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 4rem;
+            transition: transform 0.5s ease;
+        }
+
+        .thumb.mountain { background: linear-gradient(135deg, #5d7b6f, #a8c0b4); }
+        .thumb.ocean { background: linear-gradient(135deg, #2980b9, #6dd5fa); }
+        .thumb.forest { background: linear-gradient(135deg, #27ae60, #a8e063); }
+        .thumb.desert { background: linear-gradient(135deg, #f39c12, #f8d38c); }
+        .thumb.city { background: linear-gradient(135deg, #8e44ad, #e74c3c); }
+        .thumb.space { background: linear-gradient(135deg, #2c3e50, #4b6cb7); }
+
+        .caption {
+            position: absolute;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            padding: 15px;
+            background: rgba(44, 62, 80, 0.85);
+            color: white;
+            transform: translateY(100%);
+            transition: transform 0.4s ease;
+        }
+
+        .caption h3 {
+            margin-bottom: 3px;
+        }
+
+        .caption p {
+            font-size: 0.85rem;
+            opacity: 0.85;
+        }
+
+        /* Hover transitions */
+        .gallery-item:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        }
+
+        .gallery-item:hover .thumb {
+            transform: scale(1.15) rotate(3deg);
+        }
+
+        .gallery-item:hover .caption {
+            transform: translateY(0);
+        }
+
+        /* ====== RESPONSIVE ====== */
+        @media (max-width: 600px) {
+            body { padding: 15px; }
+            .gallery-item { height: 170px; }
+        }
+
+        /* ====== ACCESSIBILITY: reduce motion if the user asks for it ====== */
+        @media (prefers-reduced-motion: reduce) {
+            *, *::before, *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>🖼️ Animation Gallery</h1>
+
+        <!-- LOADING SPINNER -->
+        <section class="section">
+            <h2>Loading Spinner</h2>
+            <div class="loader">
+                <div class="spinner"></div>
+                <p>Loading photos...</p>
+            </div>
+        </section>
+
+        <!-- GALLERY -->
+        <section class="section">
+            <h2>Gallery (hover over a card)</h2>
+            <div class="gallery">
+                <div class="gallery-item">
+                    <div class="thumb mountain">🏔️</div>
+                    <div class="caption">
+                        <h3>Mountains</h3>
+                        <p>Card lifts, picture zooms, caption slides up</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="thumb ocean">🌊</div>
+                    <div class="caption">
+                        <h3>Ocean</h3>
+                        <p>transition: transform 0.4s ease</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="thumb forest">🌲</div>
+                    <div class="caption">
+                        <h3>Forest</h3>
+                        <p>transform: scale(1.15) rotate(3deg)</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="thumb desert">🏜️</div>
+                    <div class="caption">
+                        <h3>Desert</h3>
+                        <p>Caption uses translateY(100%) to hide</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="thumb city">🌆</div>
+                    <div class="caption">
+                        <h3>City</h3>
+                        <p>Cards fade up one by one on load</p>
+                    </div>
+                </div>
+                <div class="gallery-item">
+                    <div class="thumb space">🌌</div>
+                    <div class="caption">
+                        <h3>Space</h3>
+                        <p>Background gradient moves slowly</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <p style="text-align: center; font-size: 0.85rem; color: #6c757d;">&copy; 2026 CSFS3008P - Experiment 2 - Task 4 &bull; Abhi Kumar Agrawal (SAP ID: 590014564)</p>
+    </div>
+</body>
+</html>

@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<!-- Practice Task 5: Interactive HTML5 elements -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Elements</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+
+        main {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        section {
+            background: white;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        section h2 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        details {
+            background: #f8f9fa;
+            padding: 1rem;
+            border-radius: 4px;
+            margin-bottom: 1rem;
+        }
+
+        details summary {
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        details p, details ul {
+            margin-top: 0.5rem;
+        }
+
+        details ul {
+            padding-left: 1.5rem;
+        }
+
+        input[list] {
+            padding: 0.5rem;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            width: 100%;
+            max-width: 300px;
+        }
+
+        button {
+            background: #3498db;
+            color: white;
+            border: none;
+            padding: 0.7rem 2rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        button:hover {
+            background: #2980b9;
+        }
+
+        #openDialog {
+            margin-top: 0.8rem;
+        }
+
+        dialog {
+            padding: 2rem;
+            border: none;
+            border-radius: 8px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+            max-width: 400px;
+            margin: auto;
+        }
+
+        dialog::backdrop {
+            background: rgba(0, 0, 0, 0.5);
+        }
+
+        .slider-row {
+            margin: 0.8rem 0;
+        }
+
+        .slider-row label {
+            display: inline-block;
+            width: 160px;
+            font-weight: 500;
+        }
+
+        output {
+            font-weight: bold;
+            color: #2c3e50;
+        }
+
+        #searchResult {
+            margin-top: 0.5rem;
+            color: #27ae60;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1rem;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Interactive Elements</h1>
+        <p>details, datalist, dialog and range with live output</p>
+    </header>
+
+    <main>
+        <!-- 1. Collapsible sections -->
+        <section>
+            <h2>Frequently Asked Questions</h2>
+
+            <details open>
+                <summary>What is backend development?</summary>
+                <p>Backend development is the server-side part of a web application. It handles business logic, databases and APIs.</p>
+            </details>
+
+            <details>
+                <summary>Which languages are used for backend?</summary>
+                <ul>
+                    <li>JavaScript (Node.js)</li>
+                    <li>Python</li>
+                    <li>Java</li>
+                    <li>PHP and Ruby</li>
+                </ul>
+            </details>
+
+            <details>
+                <summary>What is a REST API?</summary>
+                <p>A REST API lets a client talk to a server using HTTP methods like <code>GET</code>, <code>POST</code>, <code>PUT</code> and <code>DELETE</code>.</p>
+            </details>
+        </section>
+
+        <!-- 2. Autocomplete search -->
+        <section>
+            <h2>Search with Autocomplete</h2>
+            <form id="searchForm">
+                <label for="techSearch">Search Backend Technologies:</label><br>
+                <input list="technologies" id="techSearch" name="techSearch" placeholder="Type to search...">
+                <datalist id="technologies">
+                    <option value="Node.js">
+                    <option value="Express.js">
+                    <option value="Django">
+                    <option value="Flask">
+                    <option value="FastAPI">
+                    <option value="Spring Boot">
+                    <option value="MongoDB">
+                    <option value="MySQL">
+                    <option value="PostgreSQL">
+                    <option value="Redis">
+                    <option value="Docker">
+                </datalist>
+                <button type="submit">Search</button>
+            </form>
+            <p id="searchResult"></p>
+        </section>
+
+        <!-- 3. Modal dialog -->
+        <section>
+            <h2>Modal Dialog</h2>
+            <p>Click the button to open a modal. Press <kbd>Esc</kbd>, click Close, or click outside the box to close it.</p>
+            <button id="openDialog">Open Dialog</button>
+
+            <dialog id="myDialog">
+                <h3>Session Reminder</h3>
+                <p>The REST API workshop starts at <time datetime="10:00">10:00 AM</time> in Lab 3.</p>
+                <button id="closeDialog">Close</button>
+            </dialog>
+        </section>
+
+        <!-- 4. Range sliders with real-time output -->
+        <section>
+            <h2>Range Slider with Live Output</h2>
+
+            <div class="slider-row">
+                <label for="volume">Volume:</label>
+                <input type="range" id="volume" min="0" max="100" value="50">
+                <output id="volumeOutput" for="volume">50</output>%
+            </div>
+
+            <!-- oninput on the form updates the result without a separate listener -->
+            <form oninput="total.value = Number(a.value) + Number(b.value)">
+                <div class="slider-row">
+                    <label for="a">Value A:</label>
+                    <input type="range" id="a" name="a" min="0" max="50" value="10">
+                </div>
+                <div class="slider-row">
+                    <label for="b">Value B:</label>
+                    <input type="range" id="b" name="b" min="0" max="50" value="20">
+                </div>
+                <p>A + B = <output name="total" for="a b">30</output></p>
+            </form>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Backend Development Course - CSFS3008P</p>
+    </footer>
+
+    <script>
+        // Volume slider: update the output while dragging
+        const volume = document.getElementById('volume');
+        const volumeOutput = document.getElementById('volumeOutput');
+        volume.addEventListener('input', function() {
+            volumeOutput.textContent = this.value;
+        });
+
+        // Search form: show the chosen technology instead of reloading the page
+        document.getElementById('searchForm').addEventListener('submit', function(e) {
+            e.preventDefault();
+            const value = document.getElementById('techSearch').value.trim();
+            document.getElementById('searchResult').textContent =
+                value ? 'You searched for: ' + value : 'Please type a technology name.';
+        });
+
+        // Dialog handling
+        const dialog = document.getElementById('myDialog');
+        document.getElementById('openDialog').addEventListener('click', () => {
+            dialog.showModal();
+        });
+        document.getElementById('closeDialog').addEventListener('click', () => {
+            dialog.close();
+        });
+
+        // Close the dialog when the backdrop (outside the box) is clicked
+        dialog.addEventListener('click', (e) => {
+            const rect = dialog.getBoundingClientRect();
+            const inside = e.clientX >= rect.left && e.clientX <= rect.right &&
+                           e.clientY >= rect.top && e.clientY <= rect.bottom;
+            if (!inside) {
+                dialog.close();
+            }
+        });
+    </script>
+</body>
+</html>

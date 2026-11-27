@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<!-- Practice Task 4: Multimedia gallery -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Multimedia Gallery</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+            padding: 20px;
+        }
+
+        header {
+            background: linear-gradient(135deg, #2c3e50, #3498db);
+            color: white;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            margin-bottom: 2rem;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        section {
+            background: white;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        section h2 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 0.5rem;
+            margin-bottom: 1rem;
+        }
+
+        picture img {
+            max-width: 100%;
+            height: auto;
+        }
+
+        /* gallery of figures */
+        .gallery {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1.5rem;
+        }
+
+        figure {
+            text-align: center;
+            flex: 1 1 250px;
+        }
+
+        figure img {
+            max-width: 100%;
+            height: auto;
+            border-radius: 6px;
+        }
+
+        figcaption {
+            font-style: italic;
+            color: #666;
+            margin-top: 0.5rem;
+        }
+
+        video, audio {
+            max-width: 100%;
+            margin: 0.5rem 0;
+        }
+
+        .indicator {
+            margin: 0.5rem 0;
+        }
+
+        .indicator label {
+            display: inline-block;
+            width: 160px;
+            font-weight: 500;
+        }
+
+        footer {
+            text-align: center;
+            padding: 1rem;
+            color: #666;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Multimedia Gallery</h1>
+        <p>Images, audio, video and progress indicators in HTML5</p>
+    </header>
+
+    <main>
+        <!-- Responsive image: the browser picks a source based on the screen width -->
+        <section>
+            <h2>Responsive Image</h2>
+            <p>Resize the window to see a different image size.</p>
+            <picture>
+                <source media="(min-width: 800px)" srcset="../images/server-800x400.svg">
+                <source media="(min-width: 400px)" srcset="../images/server-400x200.svg">
+                <img src="../images/server-200x100.svg" alt="Backend server illustration">
+            </picture>
+        </section>
+
+        <!-- Figures with captions -->
+        <section>
+            <h2>Image Gallery</h2>
+            <div class="gallery">
+                <figure>
+                    <img src="../images/rest-api.svg" alt="REST API illustration" width="300" height="200">
+                    <figcaption>Figure 1: RESTful API</figcaption>
+                </figure>
+                <figure>
+                    <img src="../images/database.svg" alt="Database illustration" width="300" height="200">
+                    <figcaption>Figure 2: Database Layer</figcaption>
+                </figure>
+                <figure>
+                    <img src="../images/cloud.svg" alt="Cloud deployment illustration" width="300" height="200">
+                    <figcaption>Figure 3: Cloud Deployment</figcaption>
+                </figure>
+            </div>
+        </section>
+
+        <!-- Audio player -->
+        <section>
+            <h2>Audio Player</h2>
+            <audio controls preload="metadata">
+                <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+                Your browser does not support the audio element.
+            </audio>
+        </section>
+
+        <!-- Video player -->
+        <section>
+            <h2>Video Player</h2>
+            <video controls width="560" height="315" preload="metadata">
+                <source src="https://www.w3schools.com/html/mov_bbb.mp4" type="video/mp4">
+                <source src="https://www.w3schools.com/html/mov_bbb.ogg" type="video/ogg">
+                Your browser does not support the video tag.
+            </video>
+        </section>
+
+        <!-- Progress and meter -->
+        <section>
+            <h2>Progress Indicators</h2>
+            <div class="indicator">
+                <label for="upload">File Upload:</label>
+                <progress id="upload" value="70" max="100">70%</progress> 70%
+            </div>
+            <div class="indicator">
+                <label for="loading">Loading:</label>
+                <progress id="loading">Loading...</progress> (no value, so it keeps moving)
+            </div>
+            <div class="indicator">
+                <label for="disk">Disk Usage:</label>
+                <meter id="disk" value="0.6" min="0" max="1">60%</meter> 60%
+            </div>
+            <div class="indicator">
+                <label for="cpu">CPU Load:</label>
+                <meter id="cpu" value="92" min="0" max="100" low="40" high="80" optimum="20">92%</meter> 92% (high)
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 Backend Development Course - CSFS3008P</p>
+    </footer>
+</body>
+</html>

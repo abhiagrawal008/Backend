@@ -1,0 +1,49 @@
+MongoDB Connected
+
+--- (1) Create ---
+Student added!
+
+--- (2) Read ---
+[
+  {
+    _id: new ObjectId('6b09c924b78e4c1d0d16f242'),
+    name: 'Alice',
+    age: 22,
+    course: 'B.Tech',
+    marks: 88,
+    __v: 0
+  }
+]
+{
+  _id: new ObjectId('6b09c924b78e4c1d0d16f242'),
+  name: 'Alice',
+  age: 22,
+  course: 'B.Tech',
+  marks: 88,
+  __v: 0
+}
+
+--- (3) Update ---
+Record updated
+{
+  acknowledged: true,
+  modifiedCount: 1,
+  upsertedId: null,
+  upsertedCount: 0,
+  matchedCount: 1
+}
+Alice after update: {
+  _id: new ObjectId('6b09c924b78e4c1d0d16f242'),
+  name: 'Alice',
+  age: 22,
+  course: 'B.Tech',
+  marks: 92,
+  __v: 0
+}
+
+--- (4) Delete ---
+Record deleted
+{ acknowledged: true, deletedCount: 1 }
+Students left: 0
+
+MongoDB Disconnected

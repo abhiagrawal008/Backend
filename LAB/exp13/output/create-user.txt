@@ -1,0 +1,44 @@
+$ mongosh --quiet create-user.mongosh.js
+Current database: schoolDB
+Removed adminUser from a previous run
+
+> db.createUser(...)
+{
+  ok: 1
+}
+
+> db.getUsers()
+{
+  users: [
+    {
+      _id: 'schoolDB.adminUser',
+      userId: UUID('85bab91f-bc64-4d57-b387-2f4364665e02'),
+      user: 'adminUser',
+      db: 'schoolDB',
+      roles: [
+        {
+          role: 'userAdmin',
+          db: 'schoolDB'
+        }
+      ],
+      mechanisms: [
+        'SCRAM-SHA-1',
+        'SCRAM-SHA-256'
+      ]
+    }
+  ],
+  ok: 1
+}
+
+$ mongosh schoolDB -u adminUser -p securePassword123 --authenticationDatabase schoolDB --quiet --eval "db.runCommand({ connectionStatus: 1 })"
+{
+  authInfo: {
+    authenticatedUsers: [ { user: 'adminUser', db: 'schoolDB' } ],
+    authenticatedUserRoles: [ { role: 'userAdmin', db: 'schoolDB' } ]
+  },
+  uuid: UUID('9a3b8b57-31d0-4bb1-bcec-21a04147cf5e'),
+  ok: 1
+}
+
+$ mongosh schoolDB -u adminUser -p wrongPassword --authenticationDatabase schoolDB --quiet --eval "db.runCommand({ connectionStatus: 1 })"
+MongoServerError: Authentication failed.

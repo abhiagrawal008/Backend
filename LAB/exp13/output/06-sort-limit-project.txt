@@ -1,0 +1,51 @@
+MongoDB Connected
+
+Unsorted (insertion order) -> 7 student(s)
+┌─────────┬─────────┬──────────┬───────┐
+│ (index) │ name    │ course   │ marks │
+├─────────┼─────────┼──────────┼───────┤
+│ 0       │ 'Alice' │ 'B.Tech' │ 88    │
+│ 1       │ 'Bob'   │ 'CS'     │ 76    │
+│ 2       │ 'Carol' │ 'CS'     │ 92    │
+│ 3       │ 'David' │ 'CS'     │ 68    │
+│ 4       │ 'Eve'   │ 'IT'     │ 81    │
+│ 5       │ 'Frank' │ 'IT'     │ 55    │
+│ 6       │ 'Grace' │ 'B.Tech' │ 45    │
+└─────────┴─────────┴──────────┴───────┘
+
+Sorting: find().sort({ marks: -1 }) -> 7 student(s)
+┌─────────┬─────────┬──────────┬───────┐
+│ (index) │ name    │ course   │ marks │
+├─────────┼─────────┼──────────┼───────┤
+│ 0       │ 'Carol' │ 'CS'     │ 92    │
+│ 1       │ 'Alice' │ 'B.Tech' │ 88    │
+│ 2       │ 'Eve'   │ 'IT'     │ 81    │
+│ 3       │ 'Bob'   │ 'CS'     │ 76    │
+│ 4       │ 'David' │ 'CS'     │ 68    │
+│ 5       │ 'Frank' │ 'IT'     │ 55    │
+│ 6       │ 'Grace' │ 'B.Tech' │ 45    │
+└─────────┴─────────┴──────────┴───────┘
+
+Limiting: find().sort({ marks: -1 }).limit(5) -> 5 student(s)
+┌─────────┬─────────┬──────────┬───────┐
+│ (index) │ name    │ course   │ marks │
+├─────────┼─────────┼──────────┼───────┤
+│ 0       │ 'Carol' │ 'CS'     │ 92    │
+│ 1       │ 'Alice' │ 'B.Tech' │ 88    │
+│ 2       │ 'Eve'   │ 'IT'     │ 81    │
+│ 3       │ 'Bob'   │ 'CS'     │ 76    │
+│ 4       │ 'David' │ 'CS'     │ 68    │
+└─────────┴─────────┴──────────┴───────┘
+
+Projection: find({}, { name: 1, course: 1, _id: 0 }) -> 7 student(s)
+[
+  { name: 'Alice', course: 'B.Tech' },
+  { name: 'Bob', course: 'CS' },
+  { name: 'Carol', course: 'CS' },
+  { name: 'David', course: 'CS' },
+  { name: 'Eve', course: 'IT' },
+  { name: 'Frank', course: 'IT' },
+  { name: 'Grace', course: 'B.Tech' }
+]
+
+MongoDB Disconnected

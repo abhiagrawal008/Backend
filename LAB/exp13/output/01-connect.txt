@@ -1,0 +1,5 @@
+MongoDB Connected
+Host: 127.0.0.1:27017
+Database: schoolDB
+readyState: 1 (1 = connected)
+MongoDB Disconnected

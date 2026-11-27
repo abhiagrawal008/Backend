@@ -1,0 +1,41 @@
+{% extends 'todo/base.html' %}
+
+{% block title %}Add Task | Task Tracker{% endblock %}
+
+{% block content %}
+    <section class="panel">
+        <h1>Add a task</h1>
+
+        <form method="post" class="task-form">
+            {% csrf_token %}
+            <label for="title">Task title</label>
+            <input id="title" type="text" name="title"
+                   maxlength="200" required aria-describedby="title-count">
+            <p id="title-count" class="char-count">0 / 200 characters</p>
+            <button type="submit">Save task</button>
+        </form>
+
+        <p><a href="{% url 'task_list' %}">Back to task list</a></p>
+    </section>
+{% endblock %}
+
+{% block extra_js %}
+    <!-- Page-specific script: show how many of the 200 characters are used. -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            const input = document.querySelector("#title");
+            const counter = document.querySelector("#title-count");
+
+            if (!input || !counter) {
+                return;
+            }
+
+            function updateCount() {
+                counter.textContent = input.value.length + " / " + input.maxLength + " characters";
+            }
+
+            input.addEventListener("input", updateCount);
+            updateCount();
+        });
+    </script>
+{% endblock %}

@@ -1,0 +1,34 @@
+{
+  "courses": [
+    {
+      "code": "BT-CSE",
+      "name": "B.Tech CSE",
+      "department": "Computer Science",
+      "duration": "4 years"
+    },
+    {
+      "code": "BT-IT",
+      "name": "B.Tech IT",
+      "department": "Computer Science",
+      "duration": "4 years"
+    },
+    {
+      "code": "BT-ECE",
+      "name": "B.Tech ECE",
+      "department": "Electronics",
+      "duration": "4 years"
+    },
+    {
+      "code": "BCA",
+      "name": "BCA",
+      "department": "Computer Applications",
+      "duration": "3 years"
+    },
+    {
+      "code": "MCA",
+      "name": "MCA",
+      "department": "Computer Applications",
+      "duration": "2 years"
+    }
+  ]
+}

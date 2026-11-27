@@ -1,0 +1,6 @@
+Database connected
+Pool settings: maxPoolSize = 100, minPoolSize = 0
+10 queries in parallel -> 10 check-outs from the pool, served by 6 connection(s), 5 newly opened
+10 queries in a row    -> 10 check-outs from the pool, served by 1 connection(s), 0 newly opened
+Press Ctrl+C to disconnect
+Database disconnected

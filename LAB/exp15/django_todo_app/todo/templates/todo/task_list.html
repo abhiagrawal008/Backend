@@ -1,25 +1,15 @@
-<!DOCTYPE html>
-<html>
-<head>
-    <title>To-Do List</title>
-</head>
-<body>
+{% extends 'todo/base.html' %}
+
+{% block title %}To-Do List{% endblock %}
+
+{% block content %}
     <h1>My To-Do List</h1>
-    <a href="{% url 'add_task' %}">Add New Task</a>
-    <ul>
+    <a href="{% url 'add_task' %}" class="button">Add New Task</a>
+    <ul class="tasks">
         {% for task in tasks %}
-        <li>
-            {% if task.completed %}
-                <s>{{ task.title }}</s>
-            {% else %}
-                {{ task.title }}
-            {% endif %}
-            <a href="{% url 'toggle_task' task.id %}">Toggle</a>
-            <a href="{% url 'delete_task' task.id %}">Delete</a>
-        </li>
+            {% include 'todo/includes/task_item.html' with task=task %}
         {% empty %}
         <li>No tasks yet.</li>
         {% endfor %}
     </ul>
-</body>
-</html>
+{% endblock %}

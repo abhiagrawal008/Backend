@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<!-- Practice Task 3: Backend framework comparison table -->
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Backend Framework Comparison</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+
+        main {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        h1 {
+            color: #2c3e50;
+            border-bottom: 3px solid #3498db;
+            padding-bottom: 0.5rem;
+        }
+
+        /* Table styling */
+        table {
+            border-collapse: collapse;
+            width: 100%;
+            margin: 1rem 0;
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 12px;
+            text-align: left;
+        }
+
+        thead th {
+            background-color: #3498db;
+            color: white;
+        }
+
+        tbody tr:nth-child(even) {
+            background-color: #f2f2f2;
+        }
+
+        tbody tr:hover {
+            background-color: #ddd;
+        }
+
+        tfoot td {
+            background-color: #2c3e50;
+            color: white;
+            font-size: 0.9rem;
+        }
+
+        caption {
+            caption-side: top;
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: #2c3e50;
+        }
+
+        .easy {
+            color: #27ae60;
+            font-weight: bold;
+        }
+
+        .moderate {
+            color: #e67e22;
+            font-weight: bold;
+        }
+
+        .steep {
+            color: #c0392b;
+            font-weight: bold;
+        }
+
+        /* Let the table scroll sideways on small screens */
+        .table-wrapper {
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <main>
+        <h1>Backend Framework Comparison</h1>
+        <p>A comparison of popular backend frameworks by language, learning curve, community size and typical use cases.</p>
+
+        <div class="table-wrapper">
+            <table>
+                <caption>Table 1: Comparison of Popular Backend Frameworks</caption>
+                <colgroup>
+                    <col style="width: 15%;">
+                    <col style="width: 15%;">
+                    <col style="width: 15%;">
+                    <col style="width: 15%;">
+                    <col style="width: 40%;">
+                </colgroup>
+                <thead>
+                    <tr>
+                        <th scope="col">Framework</th>
+                        <th scope="col">Language</th>
+                        <th scope="col">Learning Curve</th>
+                        <th scope="col">Community Size</th>
+                        <th scope="col">Use Cases</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>Express.js</td>
+                        <td>JavaScript (Node.js)</td>
+                        <td class="easy">Easy</td>
+                        <td>Very Large</td>
+                        <td>REST APIs, real-time apps, microservices</td>
+                    </tr>
+                    <tr>
+                        <td>Django</td>
+                        <td>Python</td>
+                        <td class="moderate">Moderate</td>
+                        <td>Very Large</td>
+                        <td>Content-heavy sites, admin panels, full-stack apps</td>
+                    </tr>
+                    <tr>
+                        <td>Flask</td>
+                        <td>Python</td>
+                        <td class="easy">Easy</td>
+                        <td>Large</td>
+                        <td>Small APIs, microservices, prototypes</td>
+                    </tr>
+                    <tr>
+                        <td>FastAPI</td>
+                        <td>Python</td>
+                        <td class="easy">Easy</td>
+                        <td>Growing</td>
+                        <td>High-performance APIs, machine learning model serving</td>
+                    </tr>
+                    <tr>
+                        <td>Spring Boot</td>
+                        <td>Java</td>
+                        <td class="steep">Steep</td>
+                        <td>Very Large</td>
+                        <td>Enterprise applications, banking systems, microservices</td>
+                    </tr>
+                    <tr>
+                        <td>Ruby on Rails</td>
+                        <td>Ruby</td>
+                        <td class="moderate">Moderate</td>
+                        <td>Large</td>
+                        <td>Startups, e-commerce, rapid prototyping</td>
+                    </tr>
+                    <tr>
+                        <td>Laravel</td>
+                        <td>PHP</td>
+                        <td class="moderate">Moderate</td>
+                        <td>Large</td>
+                        <td>Web applications, content management, e-commerce</td>
+                    </tr>
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="5">Total frameworks compared: 7 | Learning curve: Easy, Moderate, Steep</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </main>
+</body>
+</html>

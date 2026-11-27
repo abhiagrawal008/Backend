@@ -1,0 +1,22 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}To-Do App{% endblock %}</title>
+    <!-- The static tag builds the URL from STATIC_URL: /static/todo/css/style.css -->
+    <link rel="stylesheet" href="{% static 'todo/css/style.css' %}">
+</head>
+<body>
+    {% include 'todo/includes/header.html' %}
+
+    <main class="page">
+        {% block content %}{% endblock %}
+    </main>
+
+    {% include 'todo/includes/footer.html' %}
+
+    <script src="{% static 'todo/js/script.js' %}" defer></script>
+</body>
+</html>

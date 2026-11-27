@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Directory - Task 3</title>
+    <link rel="stylesheet" href="../style.css">
+    <link rel="stylesheet" href="tasks.css">
+</head>
+<body>
+    <main class="container">
+        <h1>Student Directory</h1>
+
+        <button id="loadJson">Load JSON Students</button>
+        <button id="loadXml">Load XML Students</button>
+
+        <!-- Task 3: load only the students of the selected course. -->
+        <p>
+            <label for="course">Course:</label>
+            <select id="course">
+                <option value="B.Tech CSE">B.Tech CSE</option>
+                <option value="B.Tech IT">B.Tech IT</option>
+            </select>
+            <button id="loadCourseJs">Load Course (JavaScript)</button>
+            <button id="loadCourseJq">Load Course (jQuery)</button>
+        </p>
+
+        <p id="status" role="status">Select an option to load student data.</p>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>ID</th>
+                        <th>Name</th>
+                        <th>Course</th>
+                        <th>Email</th>
+                        <th>Semester</th>
+                    </tr>
+                </thead>
+                <tbody id="studentTable">
+                    <!-- JavaScript inserts student records here. -->
+                </tbody>
+            </table>
+        </div>
+    </main>
+
+    <!-- Load jQuery before application code that uses $. -->
+    <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+            integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="
+            crossorigin="anonymous"></script>
+    <script src="task3.js"></script>
+</body>
+</html>

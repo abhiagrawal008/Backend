@@ -1,0 +1,4 @@
+/* Code review fix: a wide table scrolls inside the card instead of widening the page on phones. */
+.table-wrapper {
+    overflow-x: auto;
+}

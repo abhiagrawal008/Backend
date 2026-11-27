@@ -1,0 +1,20 @@
+{
+  "name": "student-api",
+  "version": "1.0.0",
+  "description": "Experiment 9, 10 and 11 - Task 5: Express endpoint that returns the student records as JSON",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "keywords": [
+    "express",
+    "ajax",
+    "json"
+  ],
+  "author": "Abhi Kumar Agrawal",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "express": "^5.3.0"
+  }
+}

@@ -1,0 +1,125 @@
+/* Shared stylesheet for every page. It is linked once in base.html. */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.5;
+    color: #1d2b24;
+    background: #eef5f1;
+}
+
+/* Header and footer come from includes/header.html and includes/footer.html. */
+.site-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.75rem 5%;
+    background: #1f7a4d;
+}
+
+.site-header a {
+    color: #ffffff;
+    text-decoration: none;
+}
+
+.brand {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1.2rem;
+    font-weight: 700;
+}
+
+.brand img {
+    border: 2px solid #ffffff;
+    border-radius: 0.6rem;
+}
+
+.site-header nav {
+    display: flex;
+    gap: 1rem;
+}
+
+.page {
+    width: min(800px, 92%);
+    margin: 2rem auto;
+    padding: 1.5rem;
+    background: #ffffff;
+    border-radius: 0.75rem;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.tasks {
+    padding: 0;
+    list-style: none;
+}
+
+.tasks li {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 0;
+    border-bottom: 1px solid #dbe7e0;
+}
+
+/* Completed tasks are greyed out; the title is also struck through with <s>. */
+.tasks li.done {
+    color: #5f6f66;
+}
+
+.tasks li a:first-of-type {
+    margin-left: auto;
+}
+
+.button,
+button {
+    display: inline-block;
+    padding: 0.5rem 0.9rem;
+    border: 0;
+    border-radius: 0.35rem;
+    background: #1f7a4d;
+    color: #ffffff;
+    font: inherit;
+    text-decoration: none;
+    cursor: pointer;
+}
+
+.delete-link {
+    color: #a62b37;
+}
+
+.add-form {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 1rem;
+}
+
+.add-form input {
+    flex: 1;
+    padding: 0.5rem;
+    border: 1px solid #9db3a6;
+    border-radius: 0.35rem;
+}
+
+.site-footer {
+    padding: 1rem 5%;
+    text-align: center;
+    color: #5f6f66;
+}
+
+/* Narrow screens: stack the header and the add form. */
+@media (max-width: 600px) {
+    .site-header,
+    .add-form {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .tasks li {
+        flex-wrap: wrap;
+    }
+}

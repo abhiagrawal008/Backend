@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 100" width="200" height="100">
+  <rect width="200" height="100" fill="#5d6d7e"/>
+  <text x="50%" y="50%" fill="#ffffff" font-family="Arial, sans-serif" font-size="14" text-anchor="middle" dominant-baseline="middle">Server (200 x 100)</text>
+</svg>

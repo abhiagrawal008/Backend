@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Event Handling Demo</title>
+    <style>
+        .done { text-decoration: line-through; color: gray; }
+    </style>
+</head>
+<body>
+    <h1>Part C: Event Handling</h1>
+    <p>Open the browser console (F12) to see the results.</p>
+
+    <!-- 5.2 Three Ways to Attach Event Handlers / 5.4 The Event Object -->
+    <h2>5.2 and 5.4 — Event handlers and the event object</h2>
+    <button onclick="alert('Clicked!')">Click Me</button>
+
+    <!-- 5.5 Keyboard Events: press any key on this page -->
+    <h2>5.5 — Keyboard events (press any key)</h2>
+
+    <!-- 5.6 Form Events -->
+    <h2>5.6 — Form events</h2>
+    <form id="myForm">
+        <input type="text" id="username" required>
+        <button type="submit">Submit</button>
+    </form>
+
+    <!-- 5.7 Event Bubbling and Capturing -->
+    <h2>5.7 — Event bubbling</h2>
+    <div id="outer">
+        <button id="inner">Click Me</button>
+    </div>
+
+    <!-- 5.9 Event Delegation -->
+    <h2>5.9 — Event delegation (click a task)</h2>
+    <ul id="taskList">
+        <li>Task 1</li>
+        <li>Task 2</li>
+        <li>Task 3</li>
+    </ul>
+
+    <p><a href="stop-propagation.html">5.8 — stopPropagation() and preventDefault()</a></p>
+
+    <script src="script.js"></script>
+</body>
+</html>

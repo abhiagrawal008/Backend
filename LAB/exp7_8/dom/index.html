@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>DOM Manipulation Demo</title>
+    <style>
+        .hidden { display: none; }
+        .highlight { border: 3px solid orange; }
+        .active { font-weight: bold; }
+        .card { padding: 8px; background: #eee; }
+    </style>
+</head>
+<body>
+    <!-- 4.3 Modifying Content -->
+    <h1>Original Heading</h1>
+
+    <!-- 4.2 Selecting Elements / 4.6 Creating and Adding Elements -->
+    <div id="container">
+        <p class="text">First paragraph</p>
+        <p class="text">Second paragraph</p>
+    </div>
+
+    <!-- 4.4 Modifying Attributes -->
+    <a href="https://developer.mozilla.org">MDN Web Docs</a>
+
+    <!-- 4.5 Modifying Styles -->
+    <div class="box hidden">I am a box</div>
+
+    <!-- 4.7 Removing Elements -->
+    <p class="remove-me">This paragraph will be removed.</p>
+
+    <!-- 4.8 Traversing the DOM -->
+    <ul>
+        <li>Previous item</li>
+        <li class="item"><span>Child 1</span> <span>Child 2</span></li>
+        <li>Next item</li>
+    </ul>
+
+    <script src="script.js"></script>
+</body>
+</html>
